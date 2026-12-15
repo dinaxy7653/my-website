@@ -1,0 +1,493 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("assets/ibm-plex-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bakgrunn: #161a1b;
+  --panel: #1b2022;
+  --flate: #1e2426;
+  --aktiv: #293538;
+  --tekst: #eef2f1;
+  --sekundaer: #c5cece;
+  --dempet: #a9b6b8;
+  --linje: #404c50;
+  --kontrollkant: #78898d;
+  --aksent: #9ecddd;
+  --sidebredde: clamp(13.75rem, 19.45vw, 17.5rem);
+  --innrykk: clamp(1.75rem, 4.4vw, 4.5rem);
+  --maksbredde: 72rem;
+  --radius: 0.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bakgrunn);
+  color: var(--tekst);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--aksent);
+  color: var(--bakgrunn);
+}
+
+a {
+  color: var(--tekst);
+  text-underline-offset: 0.22em;
+}
+
+a:focus-visible,
+button:focus-visible,
+main:focus-visible,
+section:focus-visible,
+article[tabindex]:focus-visible {
+  outline: 2px solid var(--aksent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-180%);
+  border-radius: var(--radius);
+  background: var(--tekst);
+  color: var(--bakgrunn);
+  padding: 0.65rem 1rem;
+  font-weight: 650;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.sidepanel {
+  position: fixed;
+  z-index: 10;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--sidebredde);
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--linje);
+  background: var(--panel);
+}
+
+.navigasjon {
+  padding: 2.75rem clamp(1.05rem, 1.85vw, 1.65rem);
+}
+
+.logo {
+  display: grid;
+  gap: 0.125rem;
+  padding-inline: 0.75rem;
+  line-height: 1.35;
+}
+
+.logo-navn {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.logo-skole {
+  color: var(--sekundaer);
+  font-size: 0.875rem;
+}
+
+.meny {
+  display: grid;
+  gap: 0.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meny a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  color: var(--sekundaer);
+  text-decoration: none;
+}
+
+.meny a:hover,
+.meny a:active {
+  background: var(--aktiv);
+  color: var(--tekst);
+}
+
+.meny a[aria-current="location"] {
+  border-color: var(--kontrollkant);
+  background: var(--aktiv);
+  color: var(--aksent);
+  font-weight: 650;
+}
+
+.menyknapp {
+  display: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--kontrollkant);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--tekst);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.menyknapp:hover,
+.menyknapp:active,
+.menyknapp[aria-expanded="true"] {
+  background: var(--aktiv);
+}
+
+.menyknapp[aria-expanded="true"] {
+  border-color: var(--aksent);
+}
+
+main,
+footer {
+  margin-inline-start: var(--sidebredde);
+  padding-inline: var(--innrykk);
+}
+
+.innholdsbredde {
+  max-width: var(--maksbredde);
+  margin-inline: auto;
+}
+
+.helt {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.helt + .helt {
+  border-top: 1px solid var(--linje);
+}
+
+h1,
+h2,
+h3,
+p,
+dd {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.375rem;
+  font-weight: 650;
+  line-height: 1.18;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  letter-spacing: -0.032em;
+}
+
+h2 {
+  font-size: clamp(1.525rem, 2.2vw, 2rem);
+  letter-spacing: -0.024em;
+}
+
+h3 {
+  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
+  letter-spacing: -0.013em;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  color: var(--sekundaer);
+}
+
+.kortgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+  margin: 1.25rem 0 0;
+}
+
+.faktakort,
+.prosjektkort {
+  border-block-start: 1px solid var(--linje);
+  padding-block-start: 0.875rem;
+}
+
+.faktakort dt {
+  font-weight: 650;
+}
+
+.faktakort dd {
+  margin: 0.25rem 0 0;
+  color: var(--sekundaer);
+}
+
+.prosjektkort p:last-child {
+  margin-bottom: 0;
+}
+
+.seksjonstekst {
+  max-width: 57ch;
+}
+
+.maalet {
+  margin: 1.5rem 0 0;
+}
+
+.praksisintro {
+  margin-top: 0.625rem;
+}
+
+.arbeidssted {
+  margin-top: clamp(1.5rem, 3.25vw, 2.5rem);
+}
+
+.arbeidssted + .arbeidssted {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--linje);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.stedsnavn {
+  color: var(--dempet);
+  font-size: 0.9375rem;
+}
+
+.stedbilder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  align-items: start;
+  gap: 0.875rem;
+  margin: 1rem 0 1.125rem;
+}
+
+.stedbilder--par {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stedbilder figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.stedbilder img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  background: var(--flate);
+}
+
+.stedbilder figure:only-child img {
+  aspect-ratio: 5 / 2;
+  object-position: center 56%;
+}
+
+.stedbilder--par img {
+  aspect-ratio: 10 / 7;
+}
+
+.loggkortliste {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.875rem;
+}
+
+.loggkort {
+  min-width: 0;
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  background: var(--flate);
+  padding: 1rem;
+}
+
+.loggkort h3 {
+  margin-bottom: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.loggkort table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.loggkort th {
+  padding: 0.625rem 0 0.125rem;
+  text-align: left;
+  font-weight: 650;
+}
+
+.loggkort td {
+  padding: 0 0 0.625rem;
+  color: var(--sekundaer);
+}
+
+.loggkort tbody:first-child th {
+  padding-top: 0;
+}
+
+.loggkort tbody:first-child td {
+  color: var(--dempet);
+}
+
+.loggkort tbody + tbody th {
+  border-top: 1px solid var(--kontrollkant);
+}
+
+.loggkort tbody:last-child td {
+  padding-bottom: 0;
+}
+
+footer .innholdsbredde {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--linje);
+  padding-block: 0.625rem;
+  font-size: 0.9375rem;
+}
+
+footer a {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+footer a:hover {
+  color: var(--aksent);
+}
+
+@media (max-width: 64rem) {
+  .loggkortliste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --innrykk: clamp(1rem, 4.5vw, 2rem);
+  }
+
+  .har-menyknapp {
+    scroll-padding-top: calc(var(--menyhoyde, 4rem) + 1rem);
+  }
+
+  .sidepanel {
+    position: static;
+    width: auto;
+    overflow: visible;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--linje);
+  }
+
+  .har-menyknapp .sidepanel {
+    position: sticky;
+    top: 0;
+  }
+
+  .navigasjon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.625rem var(--innrykk);
+  }
+
+  .logo {
+    padding: 0;
+  }
+
+  .meny {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .har-menyknapp .menyknapp {
+    display: block;
+  }
+
+  .har-menyknapp .meny {
+    position: absolute;
+    inset-inline: var(--innrykk);
+    top: 100%;
+    display: none;
+    max-height: calc(100dvh - var(--menyhoyde, 4rem) - 0.75rem);
+    overflow-y: auto;
+    border: 1px solid var(--linje);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 0.5rem;
+  }
+
+  .har-menyknapp .menyknapp[aria-expanded="true"] + .meny {
+    display: grid;
+  }
+
+  main,
+  footer {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  .stedbilder figure:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .stedbilder figure:only-child img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .stedbilder--par,
+  .loggkortliste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .meny a[aria-current="location"] {
+    border-color: LinkText;
+  }
+
+  .menyknapp {
+    border-color: ButtonText;
+  }
+}
